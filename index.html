@@ -84,6 +84,7 @@ p{text-wrap:pretty}img{max-width:100%;height:auto;display:block}
     <h1>A card they can open with one tap</h1>
     <p>Your letter in large print, your family photos, even your own voice. You text or email the link, and it opens on their phone, tablet or computer.</p>
     <div class="row"><a class="btn" href="#order"><span>Make a card for $<span data-price></span></span></a><button class="line" id="try">Try the card yourself</button></div>
+    <p id="vday" hidden style="margin:18px 0 0">Valentine's Day is February 14. <a href="#order" style="color:#fff;font-weight:700">Make a valentine</a></p>
   </div>
   <div id="player" role="group" aria-label="Demo of the card">
     <div class="phone" id="demo" inert></div>
@@ -139,7 +140,7 @@ footer{background:var(--berry);color:#fff;padding:32px 0}footer p{max-width:50em
   <details><summary>Can I change something after I order?</summary><p>Yes. One round of changes is included. Reply to the email that brings your link.</p></details>
   <details><summary>Who can see the card?</summary><p>Anyone who has the link. Each card gets an address that's hard to guess, but leave out anything you'd want kept private.</p></details>
   <details><summary>How long does it last?</summary><p>The link works for <span data-online></span>. The saved or printed page is theirs to keep.</p></details>
-  <details><summary>Which occasions do you make cards for?</summary><p>Birthdays, anniversaries, Mother's Day, Father's Day, thank-yous, get-well wishes and just because. Birthday cards end with a cake and candles. The others end with roses that bloom when tapped.</p></details>
+  <details><summary>Which occasions do you make cards for?</summary><p>Birthdays, Valentine's Day, anniversaries, Mother's Day, Father's Day, thank-yous, get-well wishes and just because. Birthday cards end with a cake and candles. The others end with roses that bloom when tapped.</p></details>
 </div></section>
 </main>
 
@@ -303,6 +304,7 @@ const keep = () => { if (sent) return; try { localStorage.setItem(KEY, JSON.stri
 const nth = n => n + (n%100 > 10 && n%100 < 14 ? 'th' : ['th','st','nd','rd'][n%10] || 'th');
 const OCC = {
   birthday: { name: 'Birthday', cover: ['Happy','birthday'], head: n => n ? `Happy ${nth(n)} birthday!` : 'Happy birthday!', num: "Age they're turning", hint: 'With an age, it goes on the cake. Without one, the cake has plain candles.' },
+  valentine: { name: "Valentine's Day", cover: ['Happy','Valentine\u2019s Day'], head: () => 'Happy Valentine\u2019s Day!' },
   anniversary: { name: 'Anniversary', cover: ['Happy','anniversary'], head: n => n ? `Happy ${nth(n)} anniversary!` : 'Happy anniversary!', num: 'Years together', hint: 'We add the years to the title of your letter.' },
   mother: { name: "Mother's Day", cover: ['Happy','Mother’s Day'], head: () => 'Happy Mother’s Day!' },
   father: { name: "Father's Day", cover: ['Happy','Father’s Day'], head: () => 'Happy Father’s Day!' },
@@ -427,6 +429,10 @@ $('fileBtn').onclick = async () => { if (!orderFile) return;
   const a = document.createElement('a'); a.href = URL.createObjectURL(orderFile.blob); a.download = orderFile.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); };
 $('okay').onchange = () => bad('okay');
 $('again').onclick = () => { o = fresh(); sent = false; starter = ''; load(); location.hash = 'order'; };
+
+// Shown from late December until Valentine's Day, every year
+{ const d = new Date(), m = d.getMonth(), day = d.getDate(); $('vday').hidden = !(m === 0 || m === 1 && day <= 14 || m === 11 && day > 25); }
+$('vday').querySelector('a').onclick = () => { o.occ = $('occ').value = 'valentine'; o.step = 0; ask(); keep(); };
 
 /* ---------- Pages ---------- */
 const HOME = ['home','big','how','print','cost','faq'];
