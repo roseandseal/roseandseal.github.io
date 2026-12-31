@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /card.html
+Sitemap: https://roseandseal.github.io/sitemap.xml

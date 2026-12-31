@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rose &amp; Seal</title>
+<meta name="description" content="Personalized cards that open like the real thing. Your letter in large print, your photos and your voice, sent as a link. $12.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Rose &amp; Seal">
+<meta property="og:description" content="Personalized cards that open like the real thing, sent as a link.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://roseandseal.github.io/">
+<meta property="og:image" content="https://roseandseal.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8a1c44">
+<meta name="claude:search" content="A small online store for personalized interactive greeting cards. The home page plays a guided demo of the card inside a phone, with captions and chapters. The order page asks a few questions, takes photos, a voice message and notes, and shows a live preview of the buyer's own card. Raspberry, blush and yellow with drawn roses. Also called an e-card shop or custom card order form.">
+<script>
+// ===== STORE SETTINGS =====
+const STORE = {
+  name: "Rose & Seal",
+  price: 12,                // US dollars
+  readyDays: 2,             // days to make a card
+  online: "one year",       // how long the link stays up
+  maxPhotos: 6,
+  contactEmail: "",         // shown to buyers for questions; leave "" to hide
+  orderUrl: "",             // where orders are sent: a form service or your own server that accepts file uploads
+  payLink: ""               // your Stripe Payment Link. Until BOTH are filled in, this is a sample store.
+};
+// ==========================
+const LIVE = !!(STORE.orderUrl && STORE.payLink);
+</script>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light;--berry:#8a1c44;--deep:#6a1233;--blush:#ffd9d6;--butter:#ffcf5c;--ink:#3a1022;--show:"Yeseva One",Georgia,serif}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--ink);font:18px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font:400 clamp(34px,4.6vw,56px)/1.08 var(--show);text-wrap:balance}
+h2{font-size:clamp(30px,3.8vw,44px);color:var(--berry)}h3{font-size:23px;line-height:1.2;color:var(--berry)}
+p{text-wrap:pretty}img{max-width:100%;height:auto;display:block}
+.in{width:min(100% - 40px,1120px);margin-inline:auto}
+.btn,button{font:700 18px/1.15 "Atkinson Hyperlegible",Verdana,sans-serif;min-height:52px;padding:12px 24px;border:0;border-radius:26px;background:var(--butter);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;text-align:center;touch-action:manipulation}
+.btn.dark,button.dark{background:var(--berry);color:#fff}
+.btn.line,button.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:active,button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #1c62d6;outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#bar{background:var(--berry);color:#fff}
+#bar .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+#bar a:first-child{font:400 24px/1.1 var(--show);color:#fff;text-decoration:none}
+#bar a{white-space:nowrap}#soon{background:var(--butter);padding:9px 20px;text-align:center;font-size:16px}
+@media(max-width:480px){#bar a:first-child{font-size:20px}#bar .btn{min-height:46px;padding:10px 18px;font-size:17px}}
+</style>
+<header id="bar"><div class="in"><a href="#home" data-name></a><a class="btn" href="#order" id="barBtn">Make a card</a></div></header>
+
+<p id="soon" hidden><span>This store is a preview. Orders aren't open yet, but you can try everything.</span></p>
+<main id="home">
+<style>
+#hero{background:var(--berry) url(meadow.svg) center bottom/max(100%,900px) auto no-repeat;color:#fff;padding:clamp(16px,3vh,36px) 0 0;overflow:hidden}
+#hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-bottom:clamp(120px,17vw,230px)}
+#hero p{font-size:clamp(19px,1.7vw,22px);max-width:30em;margin:18px 0 26px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+#player{display:grid;justify-items:center;gap:14px}
+.phone{--pw:clamp(218px,calc((100svh - 345px)*.487),300px);width:var(--pw);aspect-ratio:390/800;position:relative;background:var(--deep);border-radius:34px;box-shadow:0 0 0 9px #21060f,0 0 0 11px #b9506f,0 22px 0 -4px #5a0d2a;overflow:hidden;flex:none}
+.phone iframe{position:absolute;left:0;top:0;width:390px;height:800px;border:0;transform-origin:0 0;transition:opacity .25s}
+#cap{font-size:20px!important;line-height:1.35;min-height:2.7em;max-width:19em!important;margin:14px 0 0!important;text-align:center;display:grid;place-items:center;text-wrap:balance}
+#ctl{display:flex;align-items:center;gap:10px;width:min(340px,100%);background:var(--deep);border-radius:30px;padding:4px 18px 4px 4px}
+#play{width:48px;height:48px;min-height:0;padding:0;border-radius:50%;flex:none}
+#play svg{width:20px;height:20px;fill:currentColor}
+#chap{display:flex;flex:1;gap:5px}
+#chap button{flex:1;height:44px;min-height:0;padding:0;background:none;border-radius:4px}
+#chap i{display:block;width:100%;height:8px;border-radius:4px;background:#b9506f;overflow:hidden}
+#chap b{display:block;height:100%;width:0;background:var(--butter)}
+@media(max-width:760px){#hero .in{grid-template-columns:minmax(0,1fr);text-align:center}#hero .row{justify-content:center}#hero p{margin-inline:auto}.phone{--pw:min(272px,70vw)}}
+</style>
+<section id="hero"><div class="in">
+  <div>
+    <h1>A card they can open with one tap</h1>
+    <p>Your letter in large print, your family photos, even your own voice. You text or email the link, and it opens on their phone, tablet or computer.</p>
+    <div class="row"><a class="btn" href="#order"><span>Make a card for $<span data-price></span></span></a><button class="line" id="try">Try the card yourself</button></div>
+  </div>
+  <div id="player" role="group" aria-label="Demo of the card">
+    <div class="phone" id="demo" inert></div>
+    <p id="cap"></p>
+    <div id="ctl"><button id="play" aria-label="Pause"></button><div id="chap"></div></div>
+  </div>
+</div></section>
+
+<style>
+.band{padding:clamp(48px,7vw,92px) 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,80px);align-items:center}
+#big p.say{margin-top:16px}
+#sizes{display:grid;gap:18px}
+#sizes div{padding:20px 24px;background:var(--blush);border-radius:6px}
+#sizes small{display:block;font-size:16px;margin-bottom:6px}
+#sizes div:first-child p{font-size:13px}
+#sizes div:last-child{background:var(--butter)}#sizes div:last-child p{font-size:26px;line-height:1.4}
+#how{background:var(--blush)}
+#how ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,4vw,52px);margin-top:32px}
+#how li{border-top:5px solid var(--berry);padding-top:16px}#how li p{margin-top:8px}
+#print img{width:min(330px,80%);margin:auto;border:1px solid #f0c5c2;box-shadow:14px 14px 0 var(--butter)}
+#print p{margin-top:16px}
+#cost{background:var(--butter)}
+#cost .fig{font:400 clamp(96px,15vw,176px)/.9 var(--show);color:var(--berry)}
+#cost ul{padding-left:1.1em;margin:14px 0 24px;font-size:20px}#cost li{margin:7px 0}#cost li::marker{color:var(--berry)}
+#faq details{border-bottom:2px solid var(--blush)}
+#faq summary{font-weight:700;font-size:20px;padding:16px 0;cursor:pointer}
+#faq details p{padding-bottom:18px;max-width:42em}
+footer{background:var(--berry);color:#fff;padding:32px 0}footer p{max-width:50em}
+@media(max-width:760px){.two,#how ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="big"><div class="in two">
+  <div><h2>Easy to read, easy to use</h2>
+    <p class="say">The words are large and high contrast, set in a typeface designed for people with low vision. Every button is big and says what it does.</p>
+    <p class="say">If reading is tiring, <b>Read to me</b> speaks the letter aloud and highlights each part as it goes. There's nothing to install and no account to make.</p></div>
+  <div id="sizes"><div><small>Small print</small><p>We are so lucky to be your family.</p></div><div><small>Our cards</small><p>We are so lucky to be your family.</p></div></div>
+</div></section>
+<section class="band" id="how"><div class="in"><h2>How it works</h2><ol>
+  <li><h3>Tell us about them</h3><p>Answer a few questions, write your letter, and add photos or a voice message if you like. You see your card take shape as you go.</p></li>
+  <li><h3>We make the card</h3><p>We check everything and read your notes, then email you the link within <span data-days></span> days.</p></li>
+  <li><h3>You send the link</h3><p>Text it or email it on the day. They tap the envelope, and the card opens.</p></li>
+</ol></div></section>
+<section class="band" id="print"><div class="in two">
+  <img src="keepsake.jpg" width="850" height="1100" loading="lazy" alt="The printed page: a large-print letter, three captioned pictures and a border of roses">
+  <div><h2>One for the fridge, too</h2><p>Every card comes with a one-page version to save or print. It has the whole letter, the pictures and their captions.</p></div>
+</div></section>
+<section class="band" id="cost"><div class="in two">
+  <div><h2>One price</h2><div class="fig">$<span data-price></span></div></div>
+  <div><ul><li>Your letter, read aloud at a tap</li><li>Up to <span data-max></span> photos or drawings, with captions</li><li>A voice message from you, up to a minute</li><li>Music, and a cake or a bouquet at the end</li><li>A page to save or print</li><li>One round of changes</li><li>Online for <span data-online></span></li></ul><a class="btn dark" href="#order">Make a card</a></div>
+</div></section>
+<section class="band" id="faq"><div class="in"><h2>Good to know</h2>
+  <details><summary>What if I don't have any photos?</summary><p>Leave them out, or use our drawings of a rose garden, a kitchen full of cookies and a lake at sunset. You can write your own caption for each.</p></details>
+  <details><summary>Can I change something after I order?</summary><p>Yes. One round of changes is included. Reply to the email that brings your link.</p></details>
+  <details><summary>Who can see the card?</summary><p>Anyone who has the link. Each card gets an address that's hard to guess, but leave out anything you'd want kept private.</p></details>
+  <details><summary>How long does it last?</summary><p>The link works for <span data-online></span>. The saved or printed page is theirs to keep.</p></details>
+  <details><summary>Which occasions do you make cards for?</summary><p>Birthdays, anniversaries, Mother's Day, Father's Day, thank-yous, get-well wishes and just because. Birthday cards end with a cake and candles. The others end with roses that bloom when tapped.</p></details>
+</div></section>
+</main>
+
+<main id="order" hidden>
+<style>
+#order{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,42%);min-height:calc(100vh - 84px)}
+#side{background:var(--berry) url(meadow.svg) center bottom/900px auto no-repeat;color:#fff}
+#side>div{position:sticky;top:0;min-height:min(100vh,860px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:26px 20px 40px}
+#side .phone{--pw:clamp(230px,calc((100svh - 230px)*.487),310px)}
+#form{padding:clamp(26px,4vw,52px) clamp(20px,5vw,72px) 90px;max-width:760px;width:100%;margin-inline:auto}
+#steps{display:flex;gap:6px;margin-bottom:30px}
+#steps button{flex:1;min-height:48px;padding:8px 0;background:none;border-radius:0;border-top:6px solid var(--blush);font-size:16px;font-weight:400;justify-content:flex-start;text-align:left}
+#steps button.done{border-color:var(--berry)}#steps button[aria-current]{border-color:var(--berry);font-weight:700}
+.step>p{margin:10px 0 6px}
+label,.lab{display:block;font-weight:700;margin:24px 0 7px}label span,.lab span{font-weight:400}
+.hint{font-size:16px;margin:-3px 0 8px}
+input,textarea,select{width:100%;font:18px/1.45 "Atkinson Hyperlegible",Verdana,sans-serif;color:var(--ink);background:#fff;border:2px solid #b98895;border-radius:8px;padding:12px 14px;min-height:52px}
+textarea{resize:vertical;min-height:230px}#notes{min-height:120px}
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#c0211b;box-shadow:0 0 0 1px #c0211b}
+.err{color:#b01a14;font-weight:700;font-size:16px;margin-top:6px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chips button{min-height:44px;padding:8px 16px;background:var(--blush);font-size:16px;font-weight:400}
+#colors{display:flex;flex-wrap:wrap;gap:10px}#colors label{display:flex;align-items:center;gap:10px;margin:0;padding:8px 18px 8px 8px;border:2px solid #b98895;border-radius:30px;font-weight:400;cursor:pointer}#colors label:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}#colors label:focus-within{outline:3px solid #1c62d6;outline-offset:3px}#colors input{position:absolute;opacity:0;width:1px;min-height:0;padding:0}#colors i{width:34px;height:34px;border-radius:50%}
+#rec{background:var(--blush);border-radius:8px;padding:16px 18px;margin-top:10px}#rec .row{align-items:center}#rec audio{width:100%;margin-top:12px;display:block}#recT{font-size:16px}#recGo.on{background:#b01a14}
+#drop{display:block;margin:20px 0 14px;border:3px dashed var(--berry);border-radius:10px;padding:28px 18px;text-align:center;cursor:pointer;background:#fff6f5;font-weight:400}
+#drop b{display:block;font-size:20px;color:var(--berry)}#drop.over{background:var(--blush)}
+#drop:focus-within{outline:3px solid #1c62d6;outline-offset:3px}
+#files{position:absolute;width:1px;height:1px;opacity:0;min-height:0;padding:0}
+#pics{list-style:none;padding:0;display:grid;gap:14px;margin-top:18px}
+#pics li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:start;background:var(--blush);padding:12px;border-radius:8px}
+#pics img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px;background:#fff}
+#pics label{margin:0 0 5px;font-size:16px}
+#pics .row{margin-top:8px;gap:8px}#pics .row button{min-height:44px;padding:6px 14px;font-size:16px;background:#fff}
+.check{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;font-weight:400}
+.check input{width:28px;height:28px;min-height:0;accent-color:var(--berry)}
+#sum{background:var(--butter);padding:20px 22px;border-radius:8px;margin-top:28px}
+#sum div{display:flex;justify-content:space-between;gap:16px;padding:5px 0}#sum div:last-child{border-top:2px solid var(--ink);margin-top:8px;padding-top:12px;font-weight:700;font-size:22px}
+.go{display:flex;justify-content:space-between;gap:12px;margin-top:32px}
+#fine{margin-top:16px;font-size:16px}
+#see{display:none}
+@media(max-width:860px){#order{grid-template-columns:minmax(0,1fr)}#side{display:none}#see{display:flex;position:fixed;right:16px;bottom:16px;z-index:5;box-shadow:0 4px 18px #3a102266}#form{padding-bottom:120px}}
+@media(max-width:480px){.pair{grid-template-columns:minmax(0,1fr)}#pics li{grid-template-columns:92px minmax(0,1fr)}}
+</style>
+<form id="form" novalidate>
+  <nav id="steps" aria-label="Order steps"></nav>
+  <section class="step"><h2 tabindex="-1">Who's the card for?</h2>
+    <label for="occ">What's the occasion?</label><select id="occ"></select>
+    <label for="to">What do you call them?</label><input id="to" maxlength="28" autocomplete="off" placeholder="Grandma Rose">
+    <div class="pair"><div id="ageBox"><label for="age"><b id="ageL"></b> <span>(optional)</span></label><input id="age" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="80"></div>
+    <div><label for="when">When do you need it?</label><input id="when" type="date"></div></div>
+    <p class="hint" id="ageH" style="margin-top:10px"></p>
+    <div class="lab" id="colL">Pick a color</div><div id="colors" role="radiogroup" aria-labelledby="colL"></div>
+  </section>
+  <section class="step" hidden><h2 tabindex="-1">Write your letter</h2>
+    <p>Stuck? Start with one of these and change anything you like.</p>
+    <label for="letter">Your letter</label>
+    <div class="chips" id="starters"></div>
+    <textarea id="letter" maxlength="1200"></textarea><p class="hint" id="left" style="margin-top:6px"></p>
+    <label for="sign">Who is it from?</label><input id="sign" maxlength="60" autocomplete="off" placeholder="Emma, Jack and the whole family">
+  </section>
+  <section class="step" hidden><h2 tabindex="-1">Add some memories</h2>
+    <p>Add up to <span data-max></span> pictures, or skip this step.</p>
+    <label id="drop"><b>Choose photos</b>or drag them here<input id="files" type="file" accept="image/*" multiple></label>
+    <div class="lab">Or add a drawing</div><div class="chips" id="draws"></div>
+    <p class="err" id="picErr" role="alert" hidden></p>
+    <ul id="pics"></ul>
+    <div class="lab">Add your voice <span>(optional)</span></div><div id="rec"><p id="recT">Record up to a minute. They'll see a big button to play it under your letter.</p><div class="row" style="margin-top:12px"><button type="button" class="dark" id="recGo">Start recording</button><button type="button" id="recX" hidden style="background:#fff">Remove recording</button></div><audio id="recA" controls hidden></audio><p class="err" id="recE" role="alert" hidden></p></div>
+  </section>
+  <section class="step" hidden><h2 tabindex="-1">Finish your order</h2>
+    <label for="notes">Anything we should know? <span>(optional)</span></label><p class="hint">For example, how to say a name, which photo matters most, or if they find small buttons hard to press.</p><textarea id="notes" maxlength="1000"></textarea>
+    <div class="pair"><div><label for="buyer">Your name</label><input id="buyer" autocomplete="name" maxlength="80"></div><div><label for="email">Your email</label><input id="email" type="email" autocomplete="email" maxlength="120"></div></div>
+    <p class="hint" style="margin-top:8px">We send the finished card to this address.</p>
+    <label class="check" for="okay"><input id="okay" type="checkbox"><span>I have permission to use these photos and names, and I know anyone with the link can see the card.</span></label>
+    <div id="sum"></div>
+  </section>
+  <p class="err" id="sendErr" role="alert" hidden></p>
+  <div class="go"><button type="button" class="line" id="back">Back</button><button class="dark" id="next">Next</button></div>
+  <p id="fine" hidden></p>
+</form>
+<aside id="side" aria-label="Live preview of your card"><div><div class="phone" id="live"></div><button type="button" class="full">Open the preview full size</button></div></aside>
+<button type="button" class="full" id="see">See your card</button>
+</main>
+
+<main id="done" hidden>
+<style>#done{background:var(--blush);padding:clamp(40px,7vw,90px) 0;min-height:70vh}#done .in{max-width:720px}#done p{margin-top:14px}#recap{background:#fff;padding:8px 22px;border-radius:8px;margin:24px 0}#recap div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:2px solid var(--blush)}#recap div:last-child{border:0}#recap dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}#recap dt{font-weight:700}</style>
+<div class="in"><h2 tabindex="-1" id="doneT">That's the whole order</h2><p id="doneP"></p><dl id="recap"></dl><div class="row"><button class="dark" id="fileBtn">Save the order file</button><button class="line" id="again">Make another card</button></div></div>
+</main>
+
+<footer><div class="in"><p id="foot"></p><p style="margin-top:10px"><a href="privacy.html" style="color:#fff">Privacy</a></p></div></footer>
+
+<style>
+dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--berry)}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}#top{display:flex;justify-content:flex-end;padding:8px 12px;background:var(--deep)}#fullBox{position:relative}
+dialog iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#x{background:#fff;color:var(--berry);min-height:44px;padding:8px 18px}
+</style>
+<dialog id="full" aria-label="Card preview"><div id="top"><button id="x">Close</button></div><div id="fullBox"></div></dialog>
+
+<script>
+{
+const $ = id => document.getElementById(id), all = q => [...document.querySelectorAll(q)];
+const fill = (k, v) => all(`[data-${k}]`).forEach(e => e.textContent = v);
+fill('name', STORE.name); fill('price', STORE.price); fill('days', STORE.readyDays); fill('online', STORE.online); fill('max', STORE.maxPhotos);
+$('soon').hidden = LIVE;
+$('foot').textContent = LIVE ? `${STORE.name}${STORE.contactEmail ? '. Questions? ' + STORE.contactEmail : ''}` : `${STORE.name} is a sample store. Orders aren't sent or charged, and the names and memories in the demo are made up.`;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- The real card, running inside a phone ---------- */
+const frames = new Map();   // iframe -> what to do when its card is ready
+addEventListener('message', e => { if (e.data?.card !== 'ready') return; for (const [f, go] of frames) if (f.contentWindow === e.source) { frames.delete(f); go(); } });
+const say = (f, m) => f?.contentWindow?.postMessage(m, '*');
+function mount(box, data, then) {
+  const f = document.createElement('iframe'); f.title = 'Birthday card'; f.allow = 'autoplay'; f.name = JSON.stringify(data); f.src = 'card.html';
+  f.style.opacity = 0; box.append(f); size(box);
+  frames.set(f, () => { then?.(f); setTimeout(() => { while (f.previousSibling) { frames.delete(f.previousSibling); f.previousSibling.remove(); } f.style.opacity = 1; }, 180); });
+  return f;
+}
+const size = box => { if (box.classList.contains('phone')) for (const f of box.children) f.style.transform = `scale(${box.clientWidth/390})`; };
+const boxRO = new ResizeObserver(es => es.forEach(e => size(e.target))); all('.phone').forEach(p => boxRO.observe(p));
+
+/* ---------- Home page demo ---------- */
+const FILM = [
+  ['envelope', 3.3, 'It arrives as a link. One tap opens it.'],
+  ['open', 7, 'The envelope opens and their card slides out.'],
+  ['letter', 7, 'Your letter in large print. It can be read aloud, too.'],
+  ['memories', 7.6, 'Your photos and stories, one at a time.'],
+  ['cake', 6.5, 'A cake with their age, and candles to blow out.'],
+  ['keep', 5, 'A page to save or print, so they can keep it.']
+];
+$('chap').innerHTML = FILM.map(() => '<button><i><b></b></i></button>').join('');
+const fills = all('#chap b');
+all('#chap button').forEach((b, i) => { b.setAttribute('aria-label', FILM[i][2]); b.onclick = () => { scene(i); setPlay(true); }; });
+let film, now = 0, t = 0, playing = false, wanted = !calm, seen = true, last = 0;
+const ICON = { pause: '<svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>', play: '<svg viewBox="0 0 20 20"><path d="M4 1.500v17L18 10z"/></svg>' };
+const icon = () => { $('play').innerHTML = wanted ? ICON.pause : ICON.play; $('play').setAttribute('aria-label', wanted ? 'Pause' : 'Play'); };
+const draw = () => fills.forEach((b, i) => b.style.width = i < now ? '100%' : i > now ? 0 : Math.min(100, t/FILM[i][1]*100) + '%');
+function scene(i) { now = i; t = 0; $('cap').textContent = FILM[i][2]; say(film, { scene: FILM[i][0] }); draw(); }
+function sync() { const on = wanted && seen && !$('home').hidden && !document.hidden && !$('full').open && !!film; if (on === playing) return; playing = on; if (film) say(film, { hold: !on }); if (on) { last = performance.now(); requestAnimationFrame(tick); } }
+function setPlay(v) { wanted = v; icon(); sync(); }
+function tick(n) { if (!playing) return; t += Math.min(.1, (n-last)/1000); last = n; if (t >= FILM[now][1]) scene((now+1) % FILM.length); draw(); requestAnimationFrame(tick); }
+$('play').onclick = () => setPlay(!wanted);
+$('cap').textContent = FILM[0][2]; icon();
+mount($('demo'), { mode: 'demo' }, f => { film = f; scene(0); if (!wanted) say(f, { hold: true }); sync(); });
+const seenIO = new IntersectionObserver(es => { seen = es.at(-1).isIntersecting; sync(); }, { threshold: .25 }); seenIO.observe($('demo'));
+document.addEventListener('visibilitychange', sync);
+
+/* ---------- Full-size card ---------- */
+const openFull = data => { mount($('fullBox'), data); $('full').showModal(); sync(); };
+$('try').onclick = () => openFull({ mode: 'try' });
+all('.full').forEach(b => b.onclick = () => openFull({ mode: 'preview', card: toCard() }));
+$('x').onclick = () => $('full').close();
+$('full').onclose = () => { $('fullBox').replaceChildren(); sync(); };
+
+/* ---------- Order: what the buyer has told us ---------- */
+const KEY = 'rose-seal-draft', FIELDS = ['occ','to','age','when','letter','sign','notes','buyer','email'];
+const fresh = () => ({ step: 0, pics: [], voice: '', color: 'raspberry', ...Object.fromEntries(FIELDS.map(f => [f, ''])), occ: 'birthday' });
+let o = fresh(); try { o = { ...o, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
+let sent = false;
+const keep = () => { if (sent) return; try { localStorage.setItem(KEY, JSON.stringify(o)); } catch { try { localStorage.setItem(KEY, JSON.stringify({ ...o, voice: '', pics: o.pics.filter(p => !p.src.startsWith('data:')) })); } catch {} } };
+const nth = n => n + (n%100 > 10 && n%100 < 14 ? 'th' : ['th','st','nd','rd'][n%10] || 'th');
+const OCC = {
+  birthday: { name: 'Birthday', cover: ['Happy','birthday'], head: n => n ? `Happy ${nth(n)} birthday!` : 'Happy birthday!', num: "Age they're turning", hint: 'With an age, it goes on the cake. Without one, the cake has plain candles.' },
+  anniversary: { name: 'Anniversary', cover: ['Happy','anniversary'], head: n => n ? `Happy ${nth(n)} anniversary!` : 'Happy anniversary!', num: 'Years together', hint: 'We add the years to the title of your letter.' },
+  mother: { name: "Mother's Day", cover: ['Happy','Mother’s Day'], head: () => 'Happy Mother’s Day!' },
+  father: { name: "Father's Day", cover: ['Happy','Father’s Day'], head: () => 'Happy Father’s Day!' },
+  thanks: { name: 'Thank you', cover: ['Thank','you'], head: () => 'Thank you!' },
+  well: { name: 'Get well', cover: ['Get well','soon'], head: () => 'Get well soon!' },
+  love: { name: 'Just because', cover: ['Thinking','of you'], head: () => 'Thinking of you' }
+};
+const COLORS = { raspberry: ['Raspberry','#8a1c44'], blue: ['Blue','#1f4380'], plum: ['Plum','#5b2a7d'] };
+const occ = () => OCC[o.occ] || OCC.birthday, years = () => occ().num ? +o.age || 0 : 0;
+const STARTERS = {
+  Warm: "Dear {to},\n\nYou have filled our lives with patience, good stories and the best hugs anyone could ask for.\n\nWe are so lucky to have you. We love you more than we can say.",
+  Funny: "Dear {to},\n\nWe wanted to write something wise, but you'd only laugh at us. So here it is, plainly: you're our favorite.\n\nWe've heard most of your stories twice, and we'd happily hear them all again.",
+  Short: "Dear {to},\n\n{head} We're thinking of you today and sending all our love."
+};
+const DRAW = { garden: 'Rose garden', kitchen: 'Baking day', lake: 'Lake at sunset' };
+/* The same shape as the settings block at the top of a card, so an order drops straight into one */
+const toCard = () => ({ to: o.to.trim() || 'someone special', occasion: o.occ, color: o.color, cover: occ().cover, headline: occ().head(years()), voice: o.voice,
+  message: (o.letter.trim() || 'Your letter will appear here.').split(/\n+/).map(s => s.trim()).filter(Boolean), signoff: ['With all our love,', o.sign.trim() || 'Your names here'],
+  memories: o.pics.map(p => ({ picture: p.src, text: p.text.trim() })), candles: o.occ === 'birthday' ? o.age : '', note: 'Preview of your card.' });
+
+const steps = all('.step'), NAMES = ['Them', 'Letter', 'Memories', 'Finish'], SCENE = ['envelope', 'letter', 'memories', 'cake'];
+$('steps').innerHTML = NAMES.map(n => `<button type="button">${n}</button>`).join('');
+let timer, picAt = 0;
+const show = () => { clearTimeout(timer); if ($('order').hidden || !$('side').offsetWidth) return;
+  const s = SCENE[o.step]; mount($('live'), { mode: 'preview', card: toCard() }, f => say(f, { scene: s === 'memories' && !o.pics.length ? 'letter' : s, i: picAt })); };
+const later = () => { keep(); clearTimeout(timer); timer = setTimeout(show, 900); };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const soonest = () => { const d = new Date(); d.setDate(d.getDate() + STORE.readyDays); return iso(d); };
+const nice = s => new Date(s + 'T12:00').toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+
+$('occ').innerHTML = Object.entries(OCC).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('');
+$('colors').innerHTML = Object.entries(COLORS).map(([k, v]) => `<label><input type="radio" name="color" id="color-${k}" value="${k}"><i style="background:${v[1]}"></i>${v[0]}</label>`).join('');
+$('colors').onchange = e => { o.color = e.target.value; later(); };
+const ask = () => { $('ageBox').hidden = !occ().num; $('ageL').textContent = occ().num || ''; $('ageH').textContent = occ().hint || ''; $('age').placeholder = o.occ === 'anniversary' ? '50' : '80'; };
+FIELDS.forEach(f => { $(f).addEventListener('input', () => { if (f === 'age') $('age').value = $('age').value.replace(/\D/g, '').replace(/^0+/, ''); o[f] = $(f).value; bad(f); if (f === 'letter') count(); if (f === 'occ') ask(); ['notes','buyer','email','when'].includes(f) ? keep() : later(); }); });
+const count = () => $('left').textContent = `${1200 - $('letter').value.length} characters left`;
+$('starters').innerHTML = Object.keys(STARTERS).map(k => `<button type="button">${k}</button>`).join('');
+let starter = '';
+[...$('starters').children].forEach(b => b.onclick = () => { const text = STARTERS[b.textContent].replace('{to}', o.to.trim() || 'you').replace('{head}', occ().head(0).replace(/[^!]$/, '$&.')), v = $('letter').value;
+  // never overwrite the buyer's own words: add below them instead
+  $('letter').value = (!v.trim() || v === starter ? text : v.trimEnd() + '\n\n' + text.split('\n\n').slice(1).join('\n\n')).slice(0, 1200); if (!v.trim() || v === starter) starter = text;
+  $('letter').dispatchEvent(new Event('input')); $('letter').focus(); });
+
+function bad(id, msg) { const f = $(id), old = $(id + 'Err'); old?.remove(); f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); if (!msg) return;
+  const p = document.createElement('p'); p.className = 'err'; p.id = id + 'Err'; p.textContent = msg; (f.closest('.check') || f).after(p); f.setAttribute('aria-invalid', true); f.setAttribute('aria-describedby', p.id); }
+const CHECK = [
+  () => ({ to: !o.to.trim() && 'Enter the name to put on the envelope.', when: !o.when ? 'Choose the day you need the card.' : o.when < soonest() && `The soonest we can have it ready is ${nice(soonest())}.` }),
+  () => ({ letter: !o.letter.trim() && 'Write a few words, or pick a starter above.', sign: !o.sign.trim() && 'Enter who the card is from.' }),
+  () => ({}),
+  () => ({ buyer: !o.buyer.trim() && 'Enter your name.', email: !/^\S+@\S+\.\S+$/.test(o.email.trim()) && 'Enter an email address like name@example.com.', okay: !$('okay').checked && 'Tick the box to confirm.' })
+];
+function valid(i) { const e = CHECK[i](); let first; for (const k in e) { bad(k, e[k]); if (e[k] && !first) first = k; } if (first) $(first).focus(); return !first; }
+
+function goStep(i, quiet) { recStop(); $('recA').pause(); o.step = i; keep(); steps.forEach((s, k) => s.hidden = k !== i);
+  [...$('steps').children].forEach((b, k) => { b.classList.toggle('done', k < i); k === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
+  $('back').textContent = i ? 'Back' : 'Back to the store'; $('next').textContent = i < 3 ? 'Next' : LIVE ? `Pay $${STORE.price}` : `Finish preview order`;
+  $('fine').hidden = i < 3; $('fine').textContent = LIVE ? "You'll pay on Stripe's secure page." : "Orders aren't open yet, so nothing is charged or sent."; $('sendErr').hidden = true;
+  if (i === 3) total(); if (!quiet) { scrollTo({ top: 0, behavior: 'instant' }); steps[i].querySelector('h2').focus({ preventScroll: true }); } show(); }
+function total() { const n = o.pics.length; $('sum').replaceChildren(...[[`${occ().name} card for ${o.to.trim()}`, `$${STORE.price}`], [n ? `${n} ${n > 1 ? 'pictures' : 'picture'}` : 'No pictures', 'Included'], [o.voice ? 'Voice message' : 'No voice message', 'Included'], ['Total', `$${STORE.price}`]].map(r => { const d = document.createElement('div'); d.append(...r.map(x => { const s = document.createElement('span'); s.textContent = x; return s; })); return d; })); }
+[...$('steps').children].forEach((b, i) => b.onclick = () => { for (let k = o.step; k < i; k++) if (!valid(k)) { if (k !== o.step) { goStep(k); valid(k); } return; } goStep(i); });
+$('back').onclick = () => o.step ? goStep(o.step-1) : location.hash = 'home';
+$('form').onsubmit = e => { e.preventDefault(); if (!valid(o.step)) return; o.step < 3 ? goStep(o.step+1) : finish(); };
+
+/* ---------- Pictures ---------- */
+const picErr = m => { $('picErr').textContent = m || ''; $('picErr').hidden = !m; };
+async function shrink(file) { const url = URL.createObjectURL(file); try { const im = new Image(); im.src = url; await im.decode(); const k = Math.min(1, 1400/Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth*k); c.height = Math.round(im.naturalHeight*k); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .82); } finally { URL.revokeObjectURL(url); } }
+async function addFiles(files) { picErr(); let failed = [], over = false;
+  for (const f of files) { if (o.pics.length >= STORE.maxPhotos) { over = true; break; } try { const src = await shrink(f); if (o.pics.length < STORE.maxPhotos) o.pics.push({ src, text: '' }); } catch { failed.push(f.name); } }
+  picAt = Math.max(0, o.pics.length-1); list(); later();
+  if (failed.length) picErr(`We couldn't open ${failed.join(', ')}. Try saving it as a JPEG first.`); else if (over) picErr(`A card holds ${STORE.maxPhotos} pictures. Remove one to add another.`); }
+$('files').onchange = e => { const f = [...e.target.files]; e.target.value = ''; addFiles(f); };
+$('drop').ondragover = e => { e.preventDefault(); $('drop').classList.add('over'); }; $('drop').ondragleave = () => $('drop').classList.remove('over');
+$('drop').ondrop = e => { e.preventDefault(); $('drop').classList.remove('over'); addFiles([...e.dataTransfer.files]); };
+$('draws').innerHTML = Object.entries(DRAW).map(([k, v]) => `<button type="button" data-k="${k}">${v}</button>`).join('');
+$('draws').onclick = e => { const k = e.target.dataset.k; if (!k) return; picErr(); if (o.pics.length >= STORE.maxPhotos) return picErr(`A card holds ${STORE.maxPhotos} pictures. Remove one to add another.`); o.pics.push({ src: k, text: '' }); picAt = o.pics.length-1; list(); later(); };
+function list() { $('pics').replaceChildren(...o.pics.map((p, i) => { const li = document.createElement('li'), im = new Image(), d = document.createElement('div');
+  im.src = DRAW[p.src] ? p.src + '.svg' : p.src; im.alt = `Picture ${i+1}`;
+  const l = document.createElement('label'), inp = document.createElement('input'), r = document.createElement('div'); inp.id = `cap${i}`; l.htmlFor = inp.id; l.textContent = 'What should the caption say?'; inp.maxLength = 110; inp.value = p.text; inp.onkeydown = e => { if (e.key === 'Enter') e.preventDefault(); }; inp.oninput = () => { p.text = inp.value; picAt = i; later(); };
+  r.className = 'row'; const mk = (t, a, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-label', a); b.onclick = fn; return b; };
+  if (i) r.append(mk('Move up', `Move picture ${i+1} up`, () => { o.pics.splice(i-1, 0, o.pics.splice(i, 1)[0]); picAt = i-1; list(); later(); }));
+  r.append(mk('Remove', `Remove picture ${i+1}`, () => { o.pics.splice(i, 1); picAt = 0; picErr(); list(); later(); })); d.append(l, inp, r); li.append(im, d); return li; })); }
+
+/* ---------- Voice recording: turned into a small WAV, which every phone can play ---------- */
+let mic, recTimer, chunks, startAt;
+const recErr = m => { $('recE').textContent = m || ''; $('recE').hidden = !m; };
+const recShow = () => { $('recA').hidden = $('recX').hidden = !o.voice; if (o.voice) { if ($('recA').src !== o.voice) $('recA').src = o.voice; } else $('recA').removeAttribute('src'); $('recGo').classList.remove('on'); $('recGo').textContent = o.voice ? 'Record again' : 'Start recording'; $('recT').textContent = o.voice ? 'Your message is in the card. Listen before you order.' : "Record up to a minute. They'll see a big button to play it under your letter."; };
+async function toWav(blob) { const ac = new (window.AudioContext || window.webkitAudioContext)(), raw = await ac.decodeAudioData(await blob.arrayBuffer()); ac.close();
+  const rate = 16000, off = new OfflineAudioContext(1, Math.ceil(Math.min(60, raw.duration)*rate), rate), src = off.createBufferSource(); src.buffer = raw; src.connect(off.destination); src.start();
+  const d = (await off.startRendering()).getChannelData(0), peak = d.reduce((m, v) => Math.max(m, Math.abs(v)), 0); if (peak < .004) throw new Error('silent');
+  const g = Math.min(6, .9/peak), v = new DataView(new ArrayBuffer(44 + d.length*2)), str = (at, t) => [...t].forEach((c, i) => v.setUint8(at+i, c.charCodeAt(0)));
+  str(0, 'RIFF'); v.setUint32(4, 36+d.length*2, true); str(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true); v.setUint32(28, rate*2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, d.length*2, true);
+  d.forEach((x, i) => v.setInt16(44+i*2, Math.max(-1, Math.min(1, x*g))*32767, true));
+  return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(new Blob([v], { type: 'audio/wav' })); }); }
+const recStop = () => { clearInterval(recTimer); if (mic?.state === 'recording') mic.stop(); };
+$('recGo').onclick = async () => { if (mic?.state === 'recording') return recStop(); recErr(); $('recA').pause(); let s;
+  try { s = await navigator.mediaDevices.getUserMedia({ audio: true }); mic = new MediaRecorder(s); } catch { s?.getTracks().forEach(t => t.stop()); return recErr("We couldn't use your microphone. Check that this site is allowed to, then try again."); }
+  chunks = []; mic.ondataavailable = e => chunks.push(e.data);
+  mic.onstop = async () => { s.getTracks().forEach(t => t.stop()); $('recGo').disabled = true; $('recT').textContent = 'Saving your message';
+    try { o.voice = await toWav(new Blob(chunks, { type: mic.mimeType })); later(); } catch (e) { recErr(e.message === 'silent' ? "We couldn't hear anything. Check your microphone and try again." : "That recording didn't work. Please try again."); } $('recGo').disabled = false; recShow(); };
+  mic.start(); startAt = Date.now(); $('recGo').classList.add('on'); $('recGo').textContent = 'Stop recording';
+  const beat = () => { const n = Math.floor((Date.now()-startAt)/1000); $('recT').textContent = `Recording. ${60-n} seconds left.`; if (n >= 60) recStop(); }; beat(); recTimer = setInterval(beat, 500); };
+$('recX').onclick = () => { o.voice = ''; recErr(); recShow(); later(); };
+
+/* ---------- Sending the order ---------- */
+let orderFile;   // one file with everything in it, photos and voice included, that the card maker can open
+async function finish() {
+  const id = Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase(), card = toCard();
+  card.note = ''; orderFile = { name: `order-${id}.json`, blob: new Blob([JSON.stringify({ type: 'rose-and-seal-order', order: id, placed: new Date().toISOString(), buyer: o.buyer.trim(), email: o.email.trim(), needed: o.when, notes: o.notes.trim(), price: STORE.price, card })], { type: 'application/json' }) };
+  if (LIVE) { const b = $('next'); b.disabled = true; b.textContent = 'Sending your order'; $('sendErr').hidden = true;
+    try { const fd = new FormData(); fd.append('order', id); fd.append('name', o.buyer.trim()); fd.append('email', o.email.trim()); fd.append('needed', o.when); fd.append('occasion', occ().name); fd.append('for', o.to.trim()); fd.append('notes', o.notes.trim()); fd.append('file', orderFile.blob, orderFile.name);
+      const r = await fetch(STORE.orderUrl, { method: 'POST', body: fd, headers: { Accept: 'application/json' } }); if (!r.ok) throw 0;
+      // The order number travels to Stripe, so a payment can be matched to its order
+      const u = new URL(STORE.payLink); u.searchParams.set('client_reference_id', id); location.href = u; return;
+    } catch { $('sendErr').textContent = "Your order didn't go through, and you haven't been charged. Check your connection and try again."; $('sendErr').hidden = false; b.disabled = false; b.textContent = `Pay $${STORE.price}`; return; } }
+  $('doneP').textContent = "Orders aren't open yet, so nothing was sent or charged. Here is everything you chose. You can save it as an order file, which has your words, photos and recording in it.";
+  $('recap').replaceChildren(...[['For', o.to.trim()], ['Occasion', occ().name + (years() ? `, ${years()} years` : '')], ['Color', COLORS[o.color]?.[0]], ['Needed by', nice(o.when)], ['Letter', o.letter.trim()], ['From', o.sign.trim()], ['Pictures', o.pics.map((p, i) => `${i+1}. ${DRAW[p.src] || 'Photo'}${p.text.trim() ? ': ' + p.text.trim() : ''}`).join('\n') || 'None'], ['Voice', o.voice ? 'Voice message included' : 'None'], ['Notes', o.notes.trim() || 'None'], ['Send to', `${o.buyer.trim()}, ${o.email.trim()}`], ['Price', `$${STORE.price}`]].map(([a, b]) => { const d = document.createElement('div'), x = document.createElement('dt'), y = document.createElement('dd'); x.textContent = a; y.textContent = b; d.append(x, y); return d; }));
+  sent = true; try { localStorage.removeItem(KEY); } catch {} location.hash = 'done';
+}
+const load = () => { ask(); recShow(); $('color-' + (COLORS[o.color] ? o.color : 'raspberry')).checked = true; FIELDS.forEach(f => $(f).value = o[f]); $('okay').checked = false; list(); count(); };
+$('fileBtn').onclick = async () => { if (!orderFile) return;
+  if (window.claude?.use) { const d = await window.claude.use('downloads').catch(() => null); if (d) await d.save({ filename: orderFile.name, data: orderFile.blob }).catch(() => {}); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(orderFile.blob); a.download = orderFile.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); };
+$('okay').onchange = () => bad('okay');
+$('again').onclick = () => { o = fresh(); sent = false; starter = ''; load(); location.hash = 'order'; };
+
+/* ---------- Pages ---------- */
+const HOME = ['home','big','how','print','cost','faq'];
+function route() { let h = location.hash.slice(1); if (h === 'done' && !sent) h = 'order'; if (h === 'order' && sent) { o = fresh(); sent = false; load(); }
+  const v = h === 'order' || h === 'done' ? h : 'home'; for (const p of ['home','order','done']) $(p).hidden = p !== v; $('barBtn').hidden = v === 'order';
+  if (!HOME.slice(1).includes(h)) scrollTo({ top: 0, behavior: 'instant' });
+  if (v === 'order') { $('when').min = soonest(); goStep(o.step, true); } if (v === 'done') $('doneT').focus({ preventScroll: true }); sync(); }
+load(); addEventListener('hashchange', route); route();
+}
+</script>
+</body>
+</html>
