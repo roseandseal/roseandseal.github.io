@@ -232,7 +232,7 @@ document.querySelectorAll('.meadow').forEach(m => m.innerHTML = meadow());
 $('cover').innerHTML = `<svg viewBox="0 0 400 252"><rect width="400" height="252" fill="#fff"/>
  ${leaf(70,40,80,20)}${leaf(40,80,80,75)}${leaf(330,215,80,200)}${leaf(362,170,80,255)}${leaf(110,24,60,-4)}${leaf(290,232,60,176)}${leaf(20,120,50,80)}${leaf(380,130,50,-100)}
  ${rose(42,40,44,'coral')}${rose(108,20,28,'butter')}${rose(22,104,26,'pink')}${rose(358,212,44,'pink')}${rose(292,234,28,'coral')}${rose(380,146,26,'butter')}
- <text text-anchor="middle" font-family="Yeseva One,Georgia,serif" font-size="${(n => n > 13 ? 36 : n > 9 ? 41 : 56)(Math.max(...CARD.cover.map(t => t.length)))}" fill="${TINT[0]}"><tspan x="200" y="118"></tspan><tspan x="200" y="172"></tspan></text></svg>`;
+ <text text-anchor="middle" font-family="Yeseva One,Georgia,serif" font-size="${(n => n > 13 ? 32 : n > 9 ? 38 : 56)(Math.max(...CARD.cover.map(t => t.length)))}" fill="${TINT[0]}"><tspan x="200" y="118"></tspan><tspan x="200" y="172"></tspan></text></svg>`;
 $('cover').querySelectorAll('tspan').forEach((t, i) => t.textContent = CARD.cover[i] || '');
 
 const cookie = (x, y) => `<ellipse cx="${x}" cy="${y+5}" rx="37" ry="17" fill="#8c5228"/><ellipse cx="${x}" cy="${y}" rx="37" ry="17" fill="#d9964f"/><ellipse cx="${x-4}" cy="${y-3}" rx="28" ry="11" fill="#e8ad69"/>` + [[-18,-2],[2,-7],[18,0],[-3,5]].map(p => `<ellipse cx="${x+p[0]}" cy="${y+p[1]}" rx="4.500" ry="3" fill="#5a2f1c"/>`).join('');
