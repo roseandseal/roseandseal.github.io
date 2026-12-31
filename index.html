@@ -82,7 +82,7 @@ p{text-wrap:pretty}img{max-width:100%;height:auto;display:block}
 <section id="hero"><div class="in">
   <div>
     <h1>A card they can open with one tap</h1>
-    <p>Your letter in large print, your family photos, even your own voice. You text or email the link, and it opens on their phone, tablet or computer.</p>
+    <p>A letter in large print, your family photos, even your own voice. You text or email the link, and it opens on their phone, tablet or computer.</p>
     <div class="row"><a class="btn" href="#order"><span>Make a card for $<span data-price></span></span></a><button class="line" id="try">Try the card yourself</button></div>
     <p id="vday" hidden style="margin:18px 0 0">Valentine's Day is February 14. <a href="#order" style="color:#fff;font-weight:700">Make a valentine</a></p>
   </div>
@@ -123,8 +123,8 @@ footer{background:var(--berry);color:#fff;padding:32px 0}footer p{max-width:50em
   <div id="sizes"><div><small>Small print</small><p>We are so lucky to be your family.</p></div><div><small>Our cards</small><p>We are so lucky to be your family.</p></div></div>
 </div></section>
 <section class="band" id="how"><div class="in"><h2>How it works</h2><ol>
-  <li><h3>Tell us about them</h3><p>Answer a few questions, write your letter, and add photos or a voice message if you like. You see your card take shape as you go.</p></li>
-  <li><h3>We make the card</h3><p>We check everything and read your notes, then email you the link within <span data-days></span> days.</p></li>
+  <li><h3>Tell us about them</h3><p>Answer a few questions and we turn them into a letter, or write your own. Add photos or a voice message if you like.</p></li>
+  <li><h3>We make the card</h3><p>We polish the letter, check everything and read your notes, then email you the link within <span data-days></span> days.</p></li>
   <li><h3>You send the link</h3><p>Text it or email it on the day. They tap the envelope, and the card opens.</p></li>
 </ol></div></section>
 <section class="band" id="print"><div class="in two">
@@ -136,6 +136,7 @@ footer{background:var(--berry);color:#fff;padding:32px 0}footer p{max-width:50em
   <div><ul><li>Your letter, read aloud at a tap</li><li>Up to <span data-max></span> photos or drawings, with captions</li><li>A voice message from you, up to a minute</li><li>Music, and a cake or a bouquet at the end</li><li>A page to save or print</li><li>One round of changes</li><li>Online for <span data-online></span></li></ul><a class="btn dark" href="#order">Make a card</a></div>
 </div></section>
 <section class="band" id="faq"><div class="in"><h2>Good to know</h2>
+  <details><summary>Do I have to write the letter?</summary><p>No. Answer a few short questions and you'll see a letter come together from your answers. We polish it before we send your card. If you'd rather write every word yourself, you can do that too.</p></details>
   <details><summary>What if I don't have any photos?</summary><p>Leave them out, or use our drawings of a rose garden, a kitchen full of cookies and a lake at sunset. You can write your own caption for each.</p></details>
   <details><summary>Can I change something after I order?</summary><p>Yes. One round of changes is included. Reply to the email that brings your link.</p></details>
   <details><summary>Who can see the card?</summary><p>Anyone who has the link. Each card gets an address that's hard to guess, but leave out anything you'd want kept private.</p></details>
@@ -158,7 +159,10 @@ footer{background:var(--berry);color:#fff;padding:32px 0}footer p{max-width:50em
 label,.lab{display:block;font-weight:700;margin:24px 0 7px}label span,.lab span{font-weight:400}
 .hint{font-size:16px;margin:-3px 0 8px}
 input,textarea,select{width:100%;font:18px/1.45 "Atkinson Hyperlegible",Verdana,sans-serif;color:var(--ink);background:#fff;border:2px solid #b98895;border-radius:8px;padding:12px 14px;min-height:52px}
-textarea{resize:vertical;min-height:230px}#notes{min-height:120px}
+textarea{resize:vertical;min-height:230px}#notes{min-height:120px}#lnotes{min-height:96px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.pick label{margin:0;padding:14px 16px;border:2px solid #b98895;border-radius:10px;cursor:pointer;position:relative}.pick b{display:block}.pick label span{font-size:16px;line-height:1.35;display:block;margin-top:3px}.pick label:has(:checked){border-color:var(--berry);background:var(--blush);box-shadow:inset 0 0 0 1px var(--berry)}.pick label:focus-within{outline:3px solid #1c62d6;outline-offset:3px}.pick input{position:absolute;opacity:0;width:1px;min-height:0;padding:0}
+.stem{border:2px solid #b98895;border-radius:8px;padding:10px 14px 4px;background:#fff}.stem span{font-weight:700;color:var(--berry)}.stem textarea{border:0;padding:2px 0 6px;min-height:58px;outline:0;border-radius:0;display:block}.stem:focus-within{outline:3px solid #1c62d6;outline-offset:3px}.stem:has([aria-invalid=true]){border-color:#c0211b}.stem [aria-invalid=true]{box-shadow:none}
+#draft{background:var(--butter);border-radius:8px;padding:18px 20px;margin-top:26px}#draft p{white-space:pre-line;margin:8px 0 14px}
 input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#c0211b;box-shadow:0 0 0 1px #c0211b}
 .err{color:#b01a14;font-weight:700;font-size:16px;margin-top:6px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
@@ -183,7 +187,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#c0211b;box-sh
 #fine{margin-top:16px;font-size:16px}
 #see{display:none}
 @media(max-width:860px){#order{grid-template-columns:minmax(0,1fr)}#side{display:none}#see{display:flex;position:fixed;right:16px;bottom:16px;z-index:5;box-shadow:0 4px 18px #3a102266}#form{padding-bottom:120px}}
-@media(max-width:480px){.pair{grid-template-columns:minmax(0,1fr)}#pics li{grid-template-columns:92px minmax(0,1fr)}}
+@media(max-width:480px){.pair,.pick{grid-template-columns:minmax(0,1fr)}#pics li{grid-template-columns:92px minmax(0,1fr)}}
 </style>
 <form id="form" novalidate>
   <nav id="steps" aria-label="Order steps"></nav>
@@ -195,12 +199,24 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#c0211b;box-sh
     <p class="hint" id="ageH" style="margin-top:10px"></p>
     <div class="lab" id="colL">Pick a color</div><div id="colors" role="radiogroup" aria-labelledby="colL"></div>
   </section>
-  <section class="step" hidden><h2 tabindex="-1">Write your letter</h2>
-    <p>Stuck? Start with one of these and change anything you like.</p>
-    <label for="letter">Your letter</label>
-    <div class="chips" id="starters"></div>
-    <textarea id="letter" maxlength="1200"></textarea><p class="hint" id="left" style="margin-top:6px"></p>
-    <label for="sign">Who is it from?</label><input id="sign" maxlength="60" autocomplete="off" placeholder="Emma, Jack and the whole family">
+  <section class="step" hidden><h2 tabindex="-1">Their letter</h2>
+    <div class="pick" id="mode" role="radiogroup" aria-label="How to make the letter"><label><input type="radio" name="mode" id="mode-ask" value="ask"><b>Answer a few questions</b><span>We turn your answers into a letter.</span></label><label><input type="radio" name="mode" id="mode-write" value="write"><b>Write it myself</b><span>Type your own words, and add notes for us.</span></label></div>
+    <div id="askBox">
+      <p class="hint" style="margin:18px 0 0">Answer at least one. Write as if you're talking to them, so "your laugh", not "her laugh".</p>
+      <div class="pair"><div><label for="who">Who is it from?</label><select id="who"><option value="we">More than one of us</option><option value="i">Just me</option></select></div><div><label for="tone">How should it sound?</label><select id="tone"><option value="warm">Warm</option><option value="funny">A little funny</option><option value="short">Short and simple</option></select></div></div>
+      <label for="qlove">What do you love about them?</label><div class="stem"><span data-stem="love"></span><textarea id="qlove" rows="2" maxlength="180" placeholder="your laugh and your terrible jokes"></textarea></div>
+      <label for="qmem">What's a favorite memory?</label><div class="stem"><span data-stem="mem"></span><textarea id="qmem" rows="2" maxlength="180" placeholder="baking cookies in your kitchen on Sundays"></textarea></div>
+      <label for="qtaught">What have they taught you?</label><div class="stem"><span data-stem="taught"></span><textarea id="qtaught" rows="2" maxlength="180" placeholder="to be patient, and to save room for pie"></textarea></div>
+      <label for="qhope">What do you wish for them?</label><div class="stem"><span data-stem="hope"></span><textarea id="qhope" rows="2" maxlength="180" placeholder="this year is full of good company"></textarea></div>
+      <div id="draft"><b>Your letter so far</b><p id="draftT"></p><button type="button" class="line" id="edit">Edit the words myself</button></div>
+    </div>
+    <div id="writeBox">
+      <label for="letter">Your letter</label><p class="hint">Stuck? Start with one of these and change anything you like.</p>
+      <div class="chips" id="starters"></div>
+      <textarea id="letter" maxlength="1200"></textarea><p class="hint" id="left" style="margin-top:6px"></p>
+    </div>
+    <label for="sign">Names at the end</label><input id="sign" maxlength="60" autocomplete="off" placeholder="Emma, Jack and the whole family">
+    <label for="lnotes"><b id="lnotesL"></b> <span>(optional)</span></label><textarea id="lnotes" rows="3" maxlength="600"></textarea><p class="hint" style="margin-top:6px">Only we see this. It isn't printed in the card.</p>
   </section>
   <section class="step" hidden><h2 tabindex="-1">Add some memories</h2>
     <p>Add up to <span data-max></span> pictures, or skip this step.</p>
@@ -296,9 +312,9 @@ $('x').onclick = () => $('full').close();
 $('full').onclose = () => { $('fullBox').replaceChildren(); sync(); };
 
 /* ---------- Order: what the buyer has told us ---------- */
-const KEY = 'rose-seal-draft', FIELDS = ['occ','to','age','when','letter','sign','notes','buyer','email'];
-const fresh = () => ({ step: 0, pics: [], voice: '', color: 'raspberry', ...Object.fromEntries(FIELDS.map(f => [f, ''])), occ: 'birthday' });
-let o = fresh(); try { o = { ...o, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
+const KEY = 'rose-seal-draft', FIELDS = ['who','tone','qlove','qmem','qtaught','qhope','lnotes','occ','to','age','when','letter','sign','notes','buyer','email'];
+const fresh = () => ({ step: 0, pics: [], voice: '', color: 'raspberry', ...Object.fromEntries(FIELDS.map(f => [f, ''])), occ: 'birthday', mode: 'ask', who: 'we', tone: 'warm' });
+let o = fresh(); try { const d = JSON.parse(localStorage.getItem(KEY)) || {}; if (d.letter && !d.mode) d.mode = 'write'; o = { ...o, ...d }; } catch {}
 let sent = false;
 const keep = () => { if (sent) return; try { localStorage.setItem(KEY, JSON.stringify(o)); } catch { try { localStorage.setItem(KEY, JSON.stringify({ ...o, voice: '', pics: o.pics.filter(p => !p.src.startsWith('data:')) })); } catch {} } };
 const nth = n => n + (n%100 > 10 && n%100 < 14 ? 'th' : ['th','st','nd','rd'][n%10] || 'th');
@@ -320,9 +336,19 @@ const STARTERS = {
   Short: "Dear {to},\n\n{head} We're thinking of you today and sending all our love."
 };
 const DRAW = { garden: 'Rose garden', kitchen: 'Baking day', lake: 'Lake at sunset' };
+/* Turns the answers into a letter. Each answer finishes a sentence, so it reads naturally. */
+const me = () => o.who === 'i', STEM = { love: () => me() ? 'I love' : 'We love', mem: () => me() ? "I'll never forget" : "We'll never forget", taught: () => me() ? 'You taught me' : 'You taught us', hope: () => me() ? 'I hope' : 'We hope' };
+const answer = k => { let t = o['q' + k].trim().replace(/\s+/g, ' ').replace(/^(i|we) (love|hope)( that)?\s+/i, '').replace(/^(i['’]ll|we['’]ll|i will|we will) never forget\s+/i, '').replace(/^you (have )?taught (me|us)\s+/i, ''); if (!t) return '';
+  t = t.replace(/^(Your?|The|To|That|This|How|When|All|A|An|Our|My|Being|Going|Baking|Making)\b/, w => w.toLowerCase()); return `${STEM[k]()} ${t}${/[.!?]$/.test(t) ? '' : '.'}`; };
+const compose = () => { const s = o.tone === 'short', f = o.tone === 'funny', hi = occ().head(0).replace(/[^!]$/, '$&.');
+  const open = s ? hi : f ? `${hi} ${me() ? 'I' : 'We'} thought about getting you something sensible, but you deserve a letter instead.` : `${hi} ${me() ? 'I want you to know how much you mean to me.' : 'We want you to know how much you mean to us.'}`;
+  const end = f ? `${me() ? 'I' : 'We'} love you. Don't let it go to your head.` : s ? `${me() ? 'I' : 'We'} love you.` : `${me() ? 'I love you more than I can say.' : 'We love you more than we can say.'}`;
+  return [`Dear ${o.to.trim() || 'you'},`, open, [answer('love'), answer('taught')].filter(Boolean).join(' '), answer('mem'), [answer('hope'), end].filter(Boolean).join(' ')].filter(Boolean).join('\n\n'); };
+const asking = () => o.mode !== 'write', letterText = () => asking() ? compose() : o.letter.trim();
+const closing = () => asking() ? (me() ? 'With all my love,' : 'With all our love,') : 'With love,';
 /* The same shape as the settings block at the top of a card, so an order drops straight into one */
 const toCard = () => ({ to: o.to.trim() || 'someone special', occasion: o.occ, color: o.color, cover: occ().cover, headline: occ().head(years()), voice: o.voice,
-  message: (o.letter.trim() || 'Your letter will appear here.').split(/\n+/).map(s => s.trim()).filter(Boolean), signoff: ['With all our love,', o.sign.trim() || 'Your names here'],
+  message: (letterText() || 'Your letter will appear here.').split(/\n+/).map(s => s.trim()).filter(Boolean), signoff: [closing(), o.sign.trim() || 'Your names here'],
   memories: o.pics.map(p => ({ picture: p.src, text: p.text.trim() })), candles: o.occ === 'birthday' ? o.age : '', note: 'Preview of your card.' });
 
 const steps = all('.step'), NAMES = ['Them', 'Letter', 'Memories', 'Finish'], SCENE = ['envelope', 'letter', 'memories', 'cake'];
@@ -338,8 +364,13 @@ const nice = s => new Date(s + 'T12:00').toLocaleDateString(undefined, { weekday
 $('occ').innerHTML = Object.entries(OCC).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('');
 $('colors').innerHTML = Object.entries(COLORS).map(([k, v]) => `<label><input type="radio" name="color" id="color-${k}" value="${k}"><i style="background:${v[1]}"></i>${v[0]}</label>`).join('');
 $('colors').onchange = e => { o.color = e.target.value; later(); };
+const draft = () => { $('draftT').textContent = compose(); all('[data-stem]').forEach(e => e.textContent = STEM[e.dataset.stem]()); };
+const mode = () => { $('mode-' + (asking() ? 'ask' : 'write')).checked = true; $('askBox').hidden = !asking(); $('writeBox').hidden = asking(); $('lnotesL').textContent = asking() ? 'Anything else we should include?' : 'Notes about your letter'; $('lnotes').placeholder = asking() ? 'Mention her garden, and that Leo starts school this year' : 'Please check my spelling'; draft(); };
+const toWrite = () => { if (!o.letter.trim() && ['love','mem','taught','hope'].some(answer)) { o.letter = $('letter').value = compose(); count(); } o.mode = 'write'; mode(); later(); };
+$('mode').onchange = e => { if (e.target.value === 'write') toWrite(); else { o.mode = 'ask'; mode(); later(); } };
+$('edit').onclick = () => { o.letter = ''; toWrite(); $('letter').focus(); };
 const ask = () => { $('ageBox').hidden = !occ().num; $('ageL').textContent = occ().num || ''; $('ageH').textContent = occ().hint || ''; $('age').placeholder = o.occ === 'anniversary' ? '50' : '80'; };
-FIELDS.forEach(f => { $(f).addEventListener('input', () => { if (f === 'age') $('age').value = $('age').value.replace(/\D/g, '').replace(/^0+/, ''); o[f] = $(f).value; bad(f); if (f === 'letter') count(); if (f === 'occ') ask(); ['notes','buyer','email','when'].includes(f) ? keep() : later(); }); });
+FIELDS.forEach(f => { $(f).addEventListener('input', () => { if (f === 'age') $('age').value = $('age').value.replace(/\D/g, '').replace(/^0+/, ''); o[f] = $(f).value; bad(f); if (f[0] === 'q') bad('qlove'); draft(); if (f === 'letter') count(); if (f === 'occ') ask(); ['notes','lnotes','buyer','email','when'].includes(f) ? keep() : later(); }); });
 const count = () => $('left').textContent = `${1200 - $('letter').value.length} characters left`;
 $('starters').innerHTML = Object.keys(STARTERS).map(k => `<button type="button">${k}</button>`).join('');
 let starter = '';
@@ -349,10 +380,10 @@ let starter = '';
   $('letter').dispatchEvent(new Event('input')); $('letter').focus(); });
 
 function bad(id, msg) { const f = $(id), old = $(id + 'Err'); old?.remove(); f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); if (!msg) return;
-  const p = document.createElement('p'); p.className = 'err'; p.id = id + 'Err'; p.textContent = msg; (f.closest('.check') || f).after(p); f.setAttribute('aria-invalid', true); f.setAttribute('aria-describedby', p.id); }
+  const p = document.createElement('p'); p.className = 'err'; p.id = id + 'Err'; p.textContent = msg; (f.closest('.check, .stem') || f).after(p); f.setAttribute('aria-invalid', true); f.setAttribute('aria-describedby', p.id); }
 const CHECK = [
   () => ({ to: !o.to.trim() && 'Enter the name to put on the envelope.', when: !o.when ? 'Choose the day you need the card.' : o.when < soonest() && `The soonest we can have it ready is ${nice(soonest())}.` }),
-  () => ({ letter: !o.letter.trim() && 'Write a few words, or pick a starter above.', sign: !o.sign.trim() && 'Enter who the card is from.' }),
+  () => ({ qlove: asking() && !['love','mem','taught','hope'].some(answer) && 'Answer at least one question, or choose "Write it myself".', letter: !asking() && !o.letter.trim() && 'Write a few words, or pick a starter above.', sign: !o.sign.trim() && 'Enter the names to put at the end.' }),
   () => ({}),
   () => ({ buyer: !o.buyer.trim() && 'Enter your name.', email: !/^\S+@\S+\.\S+$/.test(o.email.trim()) && 'Enter an email address like name@example.com.', okay: !$('okay').checked && 'Tick the box to confirm.' })
 ];
@@ -412,18 +443,18 @@ $('recX').onclick = () => { o.voice = ''; recErr(); recShow(); later(); };
 let orderFile;   // one file with everything in it, photos and voice included, that the card maker can open
 async function finish() {
   const id = Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase(), card = toCard();
-  card.note = ''; orderFile = { name: `order-${id}.json`, blob: new Blob([JSON.stringify({ type: 'rose-and-seal-order', order: id, placed: new Date().toISOString(), buyer: o.buyer.trim(), email: o.email.trim(), needed: o.when, notes: o.notes.trim(), price: STORE.price, card })], { type: 'application/json' }) };
+  card.note = ''; orderFile = { name: `order-${id}.json`, blob: new Blob([JSON.stringify({ type: 'rose-and-seal-order', order: id, placed: new Date().toISOString(), buyer: o.buyer.trim(), email: o.email.trim(), needed: o.when, notes: o.notes.trim(), letter: { how: asking() ? 'questions' : 'written', answers: asking() ? ['love','taught','mem','hope'].map(answer).filter(Boolean) : [], tone: asking() ? o.tone : '', notes: o.lnotes.trim() }, price: STORE.price, card })], { type: 'application/json' }) };
   if (LIVE) { const b = $('next'); b.disabled = true; b.textContent = 'Sending your order'; $('sendErr').hidden = true;
-    try { const fd = new FormData(); fd.append('order', id); fd.append('name', o.buyer.trim()); fd.append('email', o.email.trim()); fd.append('needed', o.when); fd.append('occasion', occ().name); fd.append('for', o.to.trim()); fd.append('notes', o.notes.trim()); fd.append('file', orderFile.blob, orderFile.name);
+    try { const fd = new FormData(); fd.append('order', id); fd.append('name', o.buyer.trim()); fd.append('email', o.email.trim()); fd.append('needed', o.when); fd.append('occasion', occ().name); fd.append('for', o.to.trim()); fd.append('notes', o.notes.trim()); fd.append('letter notes', o.lnotes.trim()); fd.append('file', orderFile.blob, orderFile.name);
       const r = await fetch(STORE.orderUrl, { method: 'POST', body: fd, headers: { Accept: 'application/json' } }); if (!r.ok) throw 0;
       // The order number travels to Stripe, so a payment can be matched to its order
       const u = new URL(STORE.payLink); u.searchParams.set('client_reference_id', id); location.href = u; return;
     } catch { $('sendErr').textContent = "Your order didn't go through, and you haven't been charged. Check your connection and try again."; $('sendErr').hidden = false; b.disabled = false; b.textContent = `Pay $${STORE.price}`; return; } }
   $('doneP').textContent = "Orders aren't open yet, so nothing was sent or charged. Here is everything you chose. You can save it as an order file, which has your words, photos and recording in it.";
-  $('recap').replaceChildren(...[['For', o.to.trim()], ['Occasion', occ().name + (years() ? `, ${years()} years` : '')], ['Color', COLORS[o.color]?.[0]], ['Needed by', nice(o.when)], ['Letter', o.letter.trim()], ['From', o.sign.trim()], ['Pictures', o.pics.map((p, i) => `${i+1}. ${DRAW[p.src] || 'Photo'}${p.text.trim() ? ': ' + p.text.trim() : ''}`).join('\n') || 'None'], ['Voice', o.voice ? 'Voice message included' : 'None'], ['Notes', o.notes.trim() || 'None'], ['Send to', `${o.buyer.trim()}, ${o.email.trim()}`], ['Price', `$${STORE.price}`]].map(([a, b]) => { const d = document.createElement('div'), x = document.createElement('dt'), y = document.createElement('dd'); x.textContent = a; y.textContent = b; d.append(x, y); return d; }));
+  $('recap').replaceChildren(...[['For', o.to.trim()], ['Occasion', occ().name + (years() ? `, ${years()} years` : '')], ['Color', COLORS[o.color]?.[0]], ['Needed by', nice(o.when)], ['Letter', letterText()], ['From', o.sign.trim()], ['Letter notes', o.lnotes.trim() || 'None'], ['Pictures', o.pics.map((p, i) => `${i+1}. ${DRAW[p.src] || 'Photo'}${p.text.trim() ? ': ' + p.text.trim() : ''}`).join('\n') || 'None'], ['Voice', o.voice ? 'Voice message included' : 'None'], ['Notes', o.notes.trim() || 'None'], ['Send to', `${o.buyer.trim()}, ${o.email.trim()}`], ['Price', `$${STORE.price}`]].map(([a, b]) => { const d = document.createElement('div'), x = document.createElement('dt'), y = document.createElement('dd'); x.textContent = a; y.textContent = b; d.append(x, y); return d; }));
   sent = true; try { localStorage.removeItem(KEY); } catch {} location.hash = 'done';
 }
-const load = () => { ask(); recShow(); $('color-' + (COLORS[o.color] ? o.color : 'raspberry')).checked = true; FIELDS.forEach(f => $(f).value = o[f]); $('okay').checked = false; list(); count(); };
+const load = () => { ask(); mode(); recShow(); $('color-' + (COLORS[o.color] ? o.color : 'raspberry')).checked = true; FIELDS.forEach(f => $(f).value = o[f]); $('okay').checked = false; list(); count(); };
 $('fileBtn').onclick = async () => { if (!orderFile) return;
   if (window.claude?.use) { const d = await window.claude.use('downloads').catch(() => null); if (d) await d.save({ filename: orderFile.name, data: orderFile.blob }).catch(() => {}); return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(orderFile.blob); a.download = orderFile.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); };
